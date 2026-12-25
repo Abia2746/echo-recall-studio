@@ -6,7 +6,23 @@ const chunks=a.chunks?.length?a.chunks:[a.text];
 const used=new Set();
 const analogies={mechanism:["A row of dominoes illustrates how one change can lead to another.","A chain of gears illustrates connected steps.","A queue illustrates how an earlier event can affect what follows."],comparison:["Two maps of the same town can emphasise different features.","Two lenses can reveal different aspects of the same object."],evaluation:["A measuring tape can be useful but unsuitable for measuring temperature.","A map can be accurate in one area yet omit another."],study:["A photograph captures one observation, not every possible situation.","A sample of pages can reveal a pattern without representing an entire book."],definition:["A label on a drawer identifies what belongs inside it.","A dictionary entry sets boundaries around a meaning."],case:["A worked example shows how a rule applies to particular facts.","A referee's decision illustrates a rule in context."],process:["A recipe separates a sequence into steps.","A relay illustrates stages passing information onward."]};
 function analogy(type){let pool=[...(analogies[type]||[]),...Object.values(analogies).flat()];let v=pool.find(x=>!used.has(x));if(v)used.add(v);return v||'Trace the exact relationship in the note step by step.'}
-function plain(t){for(const [k,v] of Object.entries(glossary).sort((x,y)=>y[0].length-x[0].length)){t=t.replace(new RegExp('\\b'+k+'\\b','gi'),m=>m+' ('+v+')')}return t.replace(/;\s*/g,'. ').replace(/,\s*(because|which|whereas|however|therefore)\b/gi,'. $1').trim()}
+function plain(t){
+const swap=x=>x.replace(/\bargues\b/gi,'says').replace(/\bindividuals\b/gi,'people').replace(/\breduces?\b/gi,'lowers').replace(/\bincreases?\b/gi,'raises').replace(/\btherefore\b/gi,'so').replace(/\bleads? to\b/gi,'causes').replace(/\bresults? in\b/gi,'causes').replace(/\bdelayed responses\b/gi,'slower replies').replace(/\brepeated alerts\b/gi,'frequent notifications').replace(/\battention\b/gi,'focus');
+const clean=x=>x.trim().replace(/[.!?;]+$/,'');
+const sentence=x=>{x=clean(x);return x?x[0].toUpperCase()+x.slice(1)+'.':''};
+const words=x=>new Set(x.toLowerCase().match(/\p{L}+/gu)||[]);
+const overlap=(x,y)=>{const a=words(x),b=words(y);return [...a].filter(w=>b.has(w)).length/Math.max(1,a.size)};
+return (t.match(/[^.!?]+(?:[.!?]+|$)/g)||[t]).map(raw=>{
+let x=clean(raw), attribution=x.match(/^(.+?)\s+(?:argues|claims|suggests|states|proposes)\s+that\s+(.+)$/i),who=attribution?attribution[1]:'',claim=attribution?attribution[2]:x;
+let m=claim.match(/^(.+?)\s+(?:leads? to|results? in|causes?)\s+(.+?)(?:\s+because\s+(.+))?$/i);
+let out;
+if(m){out=sentence((who?who+' says the outcome is ':'The outcome is ')+swap(m[2]))+' '+(m[3]?sentence('This happens when '+swap(m[3]))+' ':'')+sentence('The concept linked to this outcome is '+swap(m[1]));}
+else {m=claim.match(/^(.+?)\s+(because|therefore|which)\s+(.+)$/i);if(m){out=sentence((who?who+' says ':'')+swap(m[1]))+' '+sentence((m[2].toLowerCase()==='because'?'The reason is ':m[2].toLowerCase()==='therefore'?'The result is ':'This means ')+swap(m[3]));}else{out=sentence(swap(x));}}
+for(const [k,v] of Object.entries(glossary).sort((a,b)=>b[0].length-a[0].length)){out=out.replace(new RegExp('\\b'+k+'\\b','gi'),m=>m+' ('+v+')')}
+if(overlap(out,x)>.7){const parts=out.match(/[^.!?]+[.!?]?/g)||[out];if(parts.length>1&& !attribution)out=parts.reverse().map(p=>p.trim()).join(' ');else if(parts.length===1)out=sentence('In other words, '+swap(x));}
+return out;
+}).join(' ');
+}
 return {version:1,chunks:chunks.map((raw,i)=>{
 const t=raw.replace(/^\s*\d+[.)]\s*/,''),colon=t.indexOf(':'),heading=colon>0&&colon<100?t.slice(0,colon):'',body=heading?t.slice(colon+1).trim():t;
 const sentences=body.match(/[^.!?]+(?:[.!?]+|$)/g)||[body];
