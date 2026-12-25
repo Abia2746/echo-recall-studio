@@ -6,4 +6,9 @@ st.markdown('<style>.block-container{padding:0;max-width:100%}header[data-testid
 base = Path(__file__).parent
 html = (base / 'index.html').read_text(encoding='utf-8')
 assets = '<style>' + (base / 'lesson.css').read_text(encoding='utf-8') + '</style><script>' + (base / 'lesson.js').read_text(encoding='utf-8') + '</script>'
-components.html(html.replace('</head>', assets + '</head>', 1),height=1400,scrolling=True)
+anchor = '</title>'
+if anchor not in html:
+    raise RuntimeError('ECHO asset injection failed: missing title anchor')
+html = html.replace(anchor, anchor + assets, 1)
+assert 'window.echoLesson=function' in html, 'Lesson script missing from iframe'
+components.html(html,height=1400,scrolling=True)
