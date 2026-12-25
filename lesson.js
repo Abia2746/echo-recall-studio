@@ -19,7 +19,7 @@ const explained=new Set();
 const swap=x=>x.replace(/\bargues\b/gi,'says').replace(/\bindividuals\b/gi,'people').replace(/\breduces\b/gi,'lowers').replace(/\breduce\b/gi,'lower').replace(/\bincreases\b/gi,'raises').replace(/\bincrease\b/gi,'raise').replace(/\btherefore\b/gi,'so').replace(/\bleads? to\b/gi,'causes').replace(/\bresults? in\b/gi,'causes').replace(/\bdelayed responses\b/gi,'slower replies').replace(/\brepeated alerts\b/gi,'frequent notifications').replace(/\battention\b/gi,'focus');
 const clean=x=>x.trim().replace(/[.!?;]+$/,'');
 const sentence=x=>{x=clean(x);return x?x[0].toUpperCase()+x.slice(1)+'.':''};
-const words=x=>new Set(x.toLowerCase().match(/\p{L}+/gu)||[]);
+const words=x=>new Set((x.toLowerCase().match(/\p{L}+/gu)||[]).filter(w=>!['a','an','the','of','to','in','and','is','that','with','as','for','this','can','may','their','they','it','be'].includes(w)));
 const overlap=(x,y)=>{const a=words(x),b=words(y);return [...a].filter(w=>b.has(w)).length/Math.max(1,a.size)};
 return (t.match(/[^.!?]+(?:[.!?]+|$)/g)||[t]).map(raw=>{
 let x=clean(raw), attribution=x.match(/^(.+?)\s+(?:argues|claims|suggests|states|proposes)\s+that\s+(.+)$/i),who=attribution?attribution[1]:'',claim=attribution?attribution[2]:x;
@@ -31,7 +31,7 @@ const keys=Object.keys(glossary).sort((a,b)=>b.length-a.length);
 out=out.replace(new RegExp('\\b(?:'+keys.join('|')+')\\b','gi'),m=>{const k=m.toLowerCase();if(explained.has(k)||explained.size>=2)return m;explained.add(k);return m+' ('+glossary[k]+')'});
 if(overlap(out,x)>.7){const parts=out.match(/[^.!?]+[.!?]?/g)||[out];if(parts.length>1&& !attribution)out=parts.reverse().map(p=>p.trim()).join(' ');else if(parts.length===1)out=sentence('In other words, '+swap(x));}
 return out;
-}).join(' ');
+}).join(' ').split(/(?<=[.!?])\s+/).reduce((acc,line)=>{const prev=acc[acc.length-1];if(!prev||overlap(line,prev)<.7)acc.push(line);return acc},[]).join(' ');
 }
 return {version:1,chunks:chunks.map((raw,i)=>{
 const t=raw.replace(/^\s*\d+[.)]\s*/,''),colon=t.indexOf(':'),heading=colon>0&&colon<100?t.slice(0,colon):'',body=heading?t.slice(colon+1).trim():t;
