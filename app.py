@@ -3,7 +3,7 @@ import streamlit.components.v1 as components
 import json, html, random, datetime
 from engine import chunks, gaps, similarity, coverage
 st.set_page_config(page_title="ECHO · Recall Studio",page_icon="◉",layout="wide")
-st.markdown("""<style>h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.025em}.stButton button{border-radius:12px}.hero{padding:24px;border:1px solid #d8d7cc;border-radius:20px;background:#fffdf8;margin-bottom:20px}.eyebrow{letter-spacing:.18em;font-size:11px;color:#69657c}</style>""",unsafe_allow_html=True)
+st.markdown("""<style>.stApp{background:radial-gradient(ellipse at top right,#e7e1ff,transparent 48%),#f8f9fc}.block-container{max-width:980px;padding-top:3rem}h1,h2,h3{font-family:system-ui;letter-spacing:-.045em}.hero{padding:32px;border-radius:24px;background:linear-gradient(120deg,#24223e,#55488c);color:white;margin-bottom:24px;box-shadow:0 12px 32px #27234a20}.hero h1{color:white}.eyebrow{letter-spacing:.19em;font-size:11px;color:#d7cffd}.stButton button{border-radius:12px;min-height:44px;font-weight:600}[data-testid="stForm"],[data-testid="stMetric"]{background:white;border:1px solid #e4e4ee;border-radius:20px;padding:20px}</style>""",unsafe_allow_html=True)
 S=st.session_state
 for k,v in dict(library={},active=None,stage=0,level=0,idx=0,feedback=None,run=0,page="Library").items():
     if k not in S:S[k]=v
@@ -26,7 +26,7 @@ with st.sidebar.expander("Restore saved library"):
             if not isinstance(data,dict) or not all(isinstance(v,dict) and isinstance(v.get("answer"),str) and v["answer"].strip() for v in data.values()):raise ValueError("Invalid library")
             S.library.update(data);st.success("Restored")
         except Exception as e:st.error(str(e))
-if page=="Library" or S.active is None:
+if page=="Library" or (page=="Studio" and S.active is None):
     st.title("Your answer library")
     with st.form("new"):
         title=st.text_input("Answer title");subject=st.selectbox("Subject",["Law","Psychology","Sociology","Other"]);question=st.text_input("Exam question (optional)");marks=st.number_input("Maximum marks",1,100,30);answer=st.text_area("Paste your model answer",height=260);submitted=st.form_submit_button("Save answer")
@@ -50,26 +50,24 @@ stages=["Absorb","Reconstruct","Retrieve","Connect","Compress","Echo","Evaluate"
 st.progress(min(1,(stage+1)/8),text=f"{min(stage+1,8)} / 8 · {stages[min(stage,7)]}")
 st.sidebar.button("Restart session",on_click=start,args=(S.active,))
 if stage==0:
-    st.subheader("Listen three times");st.write(answer)
+    st.subheader("01 / Listen & absorb")
+    st.caption("Word highlighting depends on browser voice support.")
     payload=json.dumps(answer).replace("<","\\u003c")
-    components.html("""<button id="play">▶ Listen ×3</button> <button onclick="speechSynthesis.cancel()">Stop</button> <label>Speed <input id="speed" type="range" min="0.7" max="1.3" step="0.1" value="1"></label><p id="status"></p><script>let text="""+payload+""";document.getElementById('play').onclick=()=>{if(!('speechSynthesis' in window)){document.getElementById('status').textContent='Audio unavailable';return}speechSynthesis.cancel();let i=0;function next(){if(i===3){document.getElementById('status').textContent='Three passes complete';return}i++;let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=Number(document.getElementById('speed').value);document.getElementById('status').textContent='Pass '+i+' / 3';u.onend=next;speechSynthesis.speak(u)}next()}</script>""",height=110)
+    components.html("<style>body{font:16px system-ui;color:#28243c;margin:0}.panel{background:white;border:1px solid #e1deed;border-radius:20px;padding:22px}button,select{font:inherit;border:1px solid #ddd8ee;border-radius:10px;padding:10px;background:#f5f2ff;color:#44318c}#reader{white-space:pre-wrap;line-height:2;font-size:19px;max-height:330px;overflow:auto}.active{background:#dcd1ff;color:#392080;border-radius:5px;box-shadow:0 0 0 3px #dcd1ff}</style><div class=\"panel\"><button id=\"play\">▶ Play ×3</button> <button id=\"stop\">Stop</button> <select id=\"voice\"></select> <label>Speed <input id=\"speed\" type=\"range\" min=\".7\" max=\"1.2\" step=\".05\" value=\".9\"></label><p id=\"status\">Select a voice</p><div id=\"reader\"></div></div><script>const text=PAYLOAD,reader=document.getElementById('reader'),status=document.getElementById('status'),sel=document.getElementById('voice'),synth=window.speechSynthesis;let spans=[],voices=[],generation=0;for(const m of text.matchAll(/\\S+|\\s+/g)){if(/^\\s+$/.test(m[0]))reader.append(document.createTextNode(m[0]));else{let el=document.createElement('span');el.textContent=m[0];reader.append(el);spans.push({el,start:m.index,end:m.index+m[0].length})}}function load(){voices=synth.getVoices().sort((a,b)=>Number(/natural|neural|premium/i.test(b.name))-Number(/natural|neural|premium/i.test(a.name)));sel.replaceChildren();voices.forEach((v,i)=>sel.add(new Option(v.name+' · '+v.lang,i)));let i=voices.findIndex(v=>/^en-GB/i.test(v.lang));if(i>=0)sel.value=i}if(synth){load();synth.onvoiceschanged=load}function clear(){spans.forEach(x=>x.el.className='')}document.getElementById('stop').onclick=()=>{generation++;if(synth)synth.cancel();clear();status.textContent='Stopped'};document.getElementById('play').onclick=()=>{if(!synth){status.textContent='Audio unavailable';return}let id=++generation;synth.cancel();let pass=0;function next(){if(id!==generation)return;clear();if(pass===3){status.textContent='Three passes complete';return}pass++;let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';if(voices[Number(sel.value)])u.voice=voices[Number(sel.value)];u.rate=Number(document.getElementById('speed').value);status.textContent='Pass '+pass+' of 3';u.onboundary=e=>{if(id!==generation)return;let i=spans.findIndex(x=>e.charIndex>=x.start&&e.charIndex<x.end);if(i>=0){clear();spans[i].el.className='active';spans[i].el.scrollIntoView({block:'nearest'})}};u.onend=next;u.onerror=e=>{if(id===generation)status.textContent='Playback interrupted: '+e.error};synth.speak(u)}next()}</script>".replace("PAYLOAD",payload),height=500,scrolling=True)
     if st.checkbox("I completed three listening or reading passes",key=f"listen{run}"):
         if st.button("Begin reconstruction"):advance()
 elif stage==1:
     fraction=[.2,.4,.6,.8][S.level];part=parts[S.idx];tokens,chosen=gaps(part,fraction)
-    st.subheader(f"{int(fraction*100)}% gap challenge · {S.idx+1}/{len(parts)}");st.write("".join(f" [{chosen.index(i)+1}] " if i in chosen else t for i,t in enumerate(tokens)))
-    with st.form(f"g{run}-{S.level}-{S.idx}"):
-        values=[st.text_input(f"Gap {j+1}",key=f"g{run}-{S.level}-{S.idx}-{j}") for j in range(len(chosen))];check=st.form_submit_button("Check gaps")
-    if check:S.feedback=[(v,tokens[i],v.strip().casefold()==tokens[i].casefold()) for v,i in zip(values,chosen)]
-    if S.feedback is not None:
-        for v,t,ok in S.feedback:(st.success if ok else st.error)(f'{v or "Blank"} → {t}')
-        if all(x[2] for x in S.feedback):
-            if st.button("Next challenge"):
-                S.feedback=None;S.idx+=1
-                if S.idx==len(parts):S.idx=0;S.level+=1
-                if S.level==4:advance()
-                st.rerun()
-        else:st.caption("Correct the gaps and check again.")
+    st.subheader(f"02 / Reconstruct · {int(fraction*100)}% challenge")
+    st.caption(f"Passage {S.idx+1} of {len(parts)} · Type directly into the text.")
+    payload=json.dumps(dict(tokens=tokens,chosen=chosen)).replace("<","\\u003c")
+    components.html("<style>body{margin:0;font:16px system-ui;color:#28243c}.card{background:white;border:1px solid #e3dfed;border-radius:20px;padding:24px}.line{font-size:20px;line-height:2.6;white-space:pre-wrap}input{font:inherit;border:0;border-bottom:2px solid #a99bdc;background:#f5f1ff;border-radius:6px;padding:3px 5px;max-width:100%}input.good{background:#e0f4e9;border-color:#27945e}input.bad{background:#ffeded;border-color:#d45b63}button{font:600 14px system-ui;padding:12px 18px;border:0;border-radius:10px;background:#6752bd;color:white}</style><div class=\"card\"><div class=\"line\" id=\"line\"></div><button id=\"check\">Check answers</button> <button id=\"hint\">Hint</button><p id=\"result\"></p></div><script>const data=PAYLOAD;let fields=[];const line=document.getElementById('line');data.tokens.forEach((t,i)=>{if(!data.chosen.includes(i)){line.append(document.createTextNode(t));return}let x=document.createElement('input');x.style.width=Math.min(22,Math.max(5,t.length)+1)+'ch';x.autocomplete='off';x.spellcheck=false;x.setAttribute('aria-label','Missing word '+(fields.length+1));line.append(x);fields.push({x,t});x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();let j=fields.findIndex(f=>f.x===x);if(fields[j+1])fields[j+1].x.focus();else document.getElementById('check').click()}})});const ok=f=>f.x.value.trim().toLowerCase()===f.t.toLowerCase();document.getElementById('check').onclick=()=>{let n=0;fields.forEach(f=>{let good=ok(f);f.x.className=good?'good':'bad';if(good)n++});document.getElementById('result').textContent=n+' / '+fields.length+' correct.'};document.getElementById('hint').onclick=()=>{let f=fields.find(f=>!ok(f));if(f){f.x.placeholder=f.t.slice(0,Math.max(1,Math.floor(f.t.length/3)))+'…';f.x.focus()}}</script>".replace("PAYLOAD",payload),height=400,scrolling=True)
+    if st.checkbox("I checked and corrected every gap",key=f"verified{run}-{S.level}-{S.idx}"):
+        if st.button("Next challenge"):
+            S.idx+=1
+            if S.idx==len(parts):S.idx=0;S.level+=1
+            if S.level==4:advance()
+            st.rerun()
 elif stage in (2,3):
     i=S.idx;target=parts[i];st.subheader(f"Card {i+1} / {len(parts)}")
     if stage==2:
