@@ -2,7 +2,7 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 st.set_page_config(page_title='ECHO',layout='wide',initial_sidebar_state='collapsed')
-st.markdown('<style>.block-container{padding:0;max-width:100%}header[data-testid="stHeader"]{display:none}</style>',unsafe_allow_html=True)
+st.markdown('<style>.block-container{padding:0;max-width:100%}header[data-testid="stHeader"]{display:none}iframe[title="streamlit.components.v1.html"]{height:100vh!important;height:100dvh!important;display:block}</style>',unsafe_allow_html=True)
 base = Path(__file__).parent
 html = (base / 'index.html').read_text(encoding='utf-8')
 assets = '<style>' + (base / 'lesson.css').read_text(encoding='utf-8') + '</style><script>' + (base / 'lesson.js').read_text(encoding='utf-8') + '</script>'
