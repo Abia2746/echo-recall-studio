@@ -15,6 +15,7 @@ const analogies={"wearing":["A car alarm that everyone notices on Monday but ign
 function selectAnalogyByMechanism(t){return /fatigue|wear|repeated alerts|habituation/i.test(t)?'wearing':/barrier|gating/i.test(t)?'barrier':/feedback|spiral|amplification/i.test(t)?'feedback':/deception|conceal|mask/i.test(t)?'masking':/default|suspicion|assum/i.test(t)?'default':/presentation|editing|selective/i.test(t)?'presentation':/conform|peer|group pressure/i.test(t)?'pressure':/memory|forget|recall/i.test(t)?'memory':/reinforc|reward|conditioning/i.test(t)?'reinforcement':/label|stigma|reputation/i.test(t)?'labelling':/deterr|sanction|punish/i.test(t)?'deterrence':'comparison'}
 function analogy(type){const v=(analogies[type]||analogies.comparison).find(x=>!used.has(x));if(v)used.add(v);return v||'No further matching analogy available.'}
 function plain(t){
+const explained=new Set();
 const swap=x=>x.replace(/\bargues\b/gi,'says').replace(/\bindividuals\b/gi,'people').replace(/\breduces\b/gi,'lowers').replace(/\breduce\b/gi,'lower').replace(/\bincreases\b/gi,'raises').replace(/\bincrease\b/gi,'raise').replace(/\btherefore\b/gi,'so').replace(/\bleads? to\b/gi,'causes').replace(/\bresults? in\b/gi,'causes').replace(/\bdelayed responses\b/gi,'slower replies').replace(/\brepeated alerts\b/gi,'frequent notifications').replace(/\battention\b/gi,'focus');
 const clean=x=>x.trim().replace(/[.!?;]+$/,'');
 const sentence=x=>{x=clean(x);return x?x[0].toUpperCase()+x.slice(1)+'.':''};
@@ -26,7 +27,8 @@ let m=claim.match(/^(.+?)\s+(?:leads? to|results? in|causes?)\s+(.+?)(?:\s+becau
 let out;
 if(m){out=sentence((who?who+' says that ':'')+swap(m[1])+' can cause '+swap(m[2]))+' '+(m[3]?sentence('This happens because '+swap(m[3])):'');}
 else {m=claim.match(/^(.+?)\s+(because|therefore|which)\s+(.+)$/i);if(m){out=sentence((who?who+' says ':'')+swap(m[1]))+' '+sentence((m[2].toLowerCase()==='because'?'The reason is ':m[2].toLowerCase()==='therefore'?'The result is ':'This means ')+swap(m[3]));}else{out=sentence(swap(x));}}
-for(const [k,v] of Object.entries(glossary).sort((a,b)=>b[0].length-a[0].length)){out=out.replace(new RegExp('\\b'+k+'\\b','gi'),m=>m+' ('+v+')')}
+const keys=Object.keys(glossary).sort((a,b)=>b.length-a.length);
+out=out.replace(new RegExp('\\b(?:'+keys.join('|')+')\\b','gi'),m=>{const k=m.toLowerCase();if(explained.has(k)||explained.size>=2)return m;explained.add(k);return m+' ('+glossary[k]+')'});
 if(overlap(out,x)>.7){const parts=out.match(/[^.!?]+[.!?]?/g)||[out];if(parts.length>1&& !attribution)out=parts.reverse().map(p=>p.trim()).join(' ');else if(parts.length===1)out=sentence('In other words, '+swap(x));}
 return out;
 }).join(' ');
