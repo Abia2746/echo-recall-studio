@@ -1,0 +1,822 @@
+[
+  {
+    "subject": "Psychology",
+    "topic": "Online Relationships AO1",
+    "aliases": [
+      "online relationships",
+      "virtual relationships"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "definition",
+          "self disclosure"
+        ],
+        "hookQuestion": "Why might you tell someone online something you would not say face to face?",
+        "simpleExplanation": "Self-disclosure means sharing personal information; the medium changes how comfortable sharing feels.",
+        "everydayExample": "A student tells a friend about exam worries in a message.",
+        "analogy": "A message can feel like a conversation behind a curtain.",
+        "whyItMattersExam": "Define self-disclosure before comparing online and offline communication.",
+        "teachBackPrompt": "What is self-disclosure?",
+        "expectedIdeas": [
+          {
+            "idea": "sharing personal information",
+            "synonyms": [
+              "revealing private details"
+            ]
+          }
+        ],
+        "commonGap": "Confusing disclosure with ordinary conversation.",
+        "gapRepairExplanation": "Saying hello is not necessarily disclosure; telling someone about a private worry is."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "reduced cues theory"
+        ],
+        "hookQuestion": "What disappears when a conversation becomes text?",
+        "simpleExplanation": "Sproull and Kiesler link reduced non-verbal cues to deindividuation and disinhibition, which may undermine intimacy.",
+        "everydayExample": "A short message sounds unfriendly because its tone is unclear.",
+        "analogy": "Text removes some of the signposts of conversation.",
+        "whyItMattersExam": "Explain the causal chain rather than just naming the theory.",
+        "teachBackPrompt": "How can fewer cues change behaviour?",
+        "expectedIdeas": [
+          {
+            "idea": "non verbal cues",
+            "synonyms": [
+              "facial expressions and tone"
+            ]
+          },
+          {
+            "idea": "deindividuation",
+            "synonyms": [
+              "reduced sense of identity"
+            ]
+          },
+          {
+            "idea": "disinhibition",
+            "synonyms": [
+              "fewer restraints"
+            ]
+          }
+        ],
+        "commonGap": "Assuming fewer cues always improve intimacy.",
+        "gapRepairExplanation": "A joke without a facial expression may be misunderstood; reduced restraint does not guarantee closeness."
+      },
+      {
+        "number": 3,
+        "headings": [
+          "hyperpersonal model"
+        ],
+        "hookQuestion": "Why can strangers sometimes become close online quickly?",
+        "simpleExplanation": "Walther argues that online communication can encourage selective presentation and deeper disclosure, increasing perceived intimacy.",
+        "everydayExample": "Two people share worries through messages before meeting.",
+        "analogy": "A carefully edited letter can reveal more than a rushed conversation.",
+        "whyItMattersExam": "Contrast this account with reduced cues theory.",
+        "teachBackPrompt": "Explain how anonymity can affect intimacy.",
+        "expectedIdeas": [
+          {
+            "idea": "anonymity",
+            "synonyms": [
+              "being anonymous"
+            ]
+          },
+          {
+            "idea": "deeper self disclosure",
+            "synonyms": [
+              "sharing more personal information"
+            ]
+          },
+          {
+            "idea": "intimacy",
+            "synonyms": [
+              "closeness"
+            ]
+          }
+        ],
+        "commonGap": "Treating the two theories as identical.",
+        "gapRepairExplanation": "Someone may disclose a fear online because they feel less exposed; this can increase closeness rather than reduce it."
+      },
+      {
+        "number": 4,
+        "headings": [
+          "deception"
+        ],
+        "hookQuestion": "Can an online profile tell you everything about its owner?",
+        "simpleExplanation": "Identity-based deception concerns who someone claims to be; message-based deception concerns what they claim.",
+        "everydayExample": "Someone uses a false profile or lies about a hobby.",
+        "analogy": "A label on a box may not describe its contents.",
+        "whyItMattersExam": "Distinguish identity and message deception with examples.",
+        "teachBackPrompt": "Explain both types of deception.",
+        "expectedIdeas": [
+          {
+            "idea": "identity based deception",
+            "synonyms": [
+              "false identity"
+            ]
+          },
+          {
+            "idea": "message based deception",
+            "synonyms": [
+              "false information"
+            ]
+          }
+        ],
+        "commonGap": "Assuming every online lie is catfishing.",
+        "gapRepairExplanation": "A real person lying about their exam results is message deception, not necessarily a false identity."
+      },
+      {
+        "number": 5,
+        "headings": [
+          "truth default theory"
+        ],
+        "hookQuestion": "Why do we usually believe everyday messages?",
+        "simpleExplanation": "Levine argues that people generally accept communication as truthful until something triggers suspicion.",
+        "everydayExample": "A classmate says a lesson is cancelled and you initially believe them.",
+        "analogy": "Trust is the default setting, not a guarantee.",
+        "whyItMattersExam": "Connect the default assumption to vulnerability to deception.",
+        "teachBackPrompt": "Explain truth-default theory.",
+        "expectedIdeas": [
+          {
+            "idea": "assume truthful",
+            "synonyms": [
+              "default trust"
+            ]
+          },
+          {
+            "idea": "suspicion",
+            "synonyms": [
+              "reason to doubt"
+            ]
+          }
+        ],
+        "commonGap": "Thinking people never question claims.",
+        "gapRepairExplanation": "If a message contradicts the school timetable, suspicion may interrupt the default assumption."
+      },
+      {
+        "number": 6,
+        "headings": [
+          "absence of gating",
+          "gating"
+        ],
+        "hookQuestion": "What barriers can prevent someone starting a conversation?",
+        "simpleExplanation": "Online interaction can reduce initial barriers such as appearance or social anxiety, allowing personal qualities to emerge.",
+        "everydayExample": "A shy student joins a discussion through text.",
+        "analogy": "An online conversation can open a door that felt closed in person.",
+        "whyItMattersExam": "Explain how reduced barriers may facilitate relationship formation.",
+        "teachBackPrompt": "What is absence of gating?",
+        "expectedIdeas": [
+          {
+            "idea": "physical appearance",
+            "synonyms": [
+              "looks"
+            ]
+          },
+          {
+            "idea": "social anxiety",
+            "synonyms": [
+              "shyness"
+            ]
+          },
+          {
+            "idea": "true self",
+            "synonyms": [
+              "personal qualities"
+            ]
+          }
+        ],
+        "commonGap": "Assuming all barriers disappear online.",
+        "gapRepairExplanation": "A quiet student may participate in a forum even though speaking in a crowded room feels difficult."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Gender Bias",
+    "aliases": [
+      "gender bias"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "alpha bias"
+        ],
+        "hookQuestion": "Can a theory exaggerate differences between genders?",
+        "simpleExplanation": "Alpha bias exaggerates gender differences, potentially treating one gender as inferior.",
+        "everydayExample": "A study assumes a small average difference applies to everyone.",
+        "analogy": "A magnifying glass makes a difference look larger.",
+        "whyItMattersExam": "Define alpha bias and explain its consequence.",
+        "teachBackPrompt": "What makes a theory alpha biased?",
+        "expectedIdeas": [
+          {
+            "idea": "exaggerates differences",
+            "synonyms": [
+              "overstates gender differences"
+            ]
+          }
+        ],
+        "commonGap": "Confusing difference with exaggeration.",
+        "gapRepairExplanation": "Finding a difference is not itself bias; claiming it is universal without evidence may be."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "beta bias",
+          "androcentrism"
+        ],
+        "hookQuestion": "What happens if a study of men is applied to everyone?",
+        "simpleExplanation": "Beta bias minimises differences; androcentrism treats male experience as the norm.",
+        "everydayExample": "A questionnaire designed only around men's experiences is used universally.",
+        "analogy": "One size does not always fit all.",
+        "whyItMattersExam": "Distinguish beta bias from alpha bias.",
+        "teachBackPrompt": "Explain beta bias and androcentrism.",
+        "expectedIdeas": [
+          {
+            "idea": "minimises differences",
+            "synonyms": [
+              "ignores differences"
+            ]
+          },
+          {
+            "idea": "male norm",
+            "synonyms": [
+              "male experience as standard"
+            ]
+          }
+        ],
+        "commonGap": "Assuming identical treatment guarantees fairness.",
+        "gapRepairExplanation": "A test developed on one group may overlook experiences of another group."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Relationships theories",
+    "aliases": [
+      "relationships",
+      "relationship theories"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "social exchange theory"
+        ],
+        "hookQuestion": "Why might someone weigh rewards against costs?",
+        "simpleExplanation": "Social exchange theory explains satisfaction through perceived rewards, costs and comparison levels.",
+        "everydayExample": "Friends consider whether support outweighs effort.",
+        "analogy": "A balance sheet represents perceived outcomes.",
+        "whyItMattersExam": "Explain comparison levels rather than assuming money is involved.",
+        "teachBackPrompt": "Explain social exchange theory.",
+        "expectedIdeas": [
+          {
+            "idea": "rewards and costs",
+            "synonyms": [
+              "benefits and drawbacks"
+            ]
+          },
+          {
+            "idea": "comparison level",
+            "synonyms": [
+              "expected standard"
+            ]
+          }
+        ],
+        "commonGap": "Treating rewards as only financial.",
+        "gapRepairExplanation": "Companionship can be a reward and time a cost."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "equity theory"
+        ],
+        "hookQuestion": "Is equal effort always the same as fairness?",
+        "simpleExplanation": "Equity theory focuses on perceived fairness of contributions relative to outcomes.",
+        "everydayExample": "Friends contribute differently but both feel valued.",
+        "analogy": "Fair shares need not be identical slices.",
+        "whyItMattersExam": "Distinguish equity from simple equality.",
+        "teachBackPrompt": "Explain equity in relationships.",
+        "expectedIdeas": [
+          {
+            "idea": "fairness",
+            "synonyms": [
+              "equity"
+            ]
+          },
+          {
+            "idea": "contributions and outcomes",
+            "synonyms": [
+              "inputs and rewards"
+            ]
+          }
+        ],
+        "commonGap": "Assuming equity means identical contributions.",
+        "gapRepairExplanation": "One friend offers time and another practical help; both may perceive fairness."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Attachment",
+    "aliases": [
+      "attachment"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "bowlby",
+          "monotropy"
+        ],
+        "hookQuestion": "Why might infants seek a familiar caregiver?",
+        "simpleExplanation": "Bowlby proposed an evolved attachment system, a special primary attachment and an internal working model.",
+        "everydayExample": "A child seeks reassurance from a familiar caregiver.",
+        "analogy": "An internal working model is like a relationship map.",
+        "whyItMattersExam": "Link early attachment to later expectations without claiming destiny.",
+        "teachBackPrompt": "Explain Bowlby's theory.",
+        "expectedIdeas": [
+          {
+            "idea": "primary attachment",
+            "synonyms": [
+              "monotropy"
+            ]
+          },
+          {
+            "idea": "internal working model",
+            "synonyms": [
+              "relationship expectations"
+            ]
+          }
+        ],
+        "commonGap": "Assuming children can only attach to one person.",
+        "gapRepairExplanation": "A child can form several attachments while one may be especially significant."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "strange situation",
+          "ainsworth"
+        ],
+        "hookQuestion": "How can researchers observe attachment patterns?",
+        "simpleExplanation": "Ainsworth's Strange Situation uses structured separations and reunions to observe attachment behaviour.",
+        "everydayExample": "A researcher observes how a child responds when a caregiver returns.",
+        "analogy": "A standardised observation is like a common measuring scale.",
+        "whyItMattersExam": "Use reunion behaviour to distinguish attachment classifications.",
+        "teachBackPrompt": "What does the Strange Situation measure?",
+        "expectedIdeas": [
+          {
+            "idea": "separation and reunion",
+            "synonyms": [
+              "caregiver leaves and returns"
+            ]
+          },
+          {
+            "idea": "attachment behaviour",
+            "synonyms": [
+              "secure base behaviour"
+            ]
+          }
+        ],
+        "commonGap": "Treating distress alone as the classification.",
+        "gapRepairExplanation": "Two children may both cry but respond differently when reunited."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Memory",
+    "aliases": [
+      "memory"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "multi store model",
+          "atkinson"
+        ],
+        "hookQuestion": "Why do some experiences disappear while others last?",
+        "simpleExplanation": "Atkinson and Shiffrin distinguish sensory register, short-term memory and long-term memory.",
+        "everydayExample": "Repeating a phone number keeps it briefly available.",
+        "analogy": "Think of an inbox, working tray and archive.",
+        "whyItMattersExam": "Explain transfer and distinguish stores.",
+        "teachBackPrompt": "Describe the multi-store model.",
+        "expectedIdeas": [
+          {
+            "idea": "sensory register",
+            "synonyms": [
+              "sensory memory"
+            ]
+          },
+          {
+            "idea": "short term memory",
+            "synonyms": [
+              "stm"
+            ]
+          },
+          {
+            "idea": "long term memory",
+            "synonyms": [
+              "ltm"
+            ]
+          }
+        ],
+        "commonGap": "Assuming rehearsal guarantees permanent memory.",
+        "gapRepairExplanation": "Repeating a number may keep it briefly available without lasting recall."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "working memory model",
+          "baddeley"
+        ],
+        "hookQuestion": "Why is doing two verbal tasks together difficult?",
+        "simpleExplanation": "Baddeley and Hitch describe a central executive coordinating specialised temporary systems.",
+        "everydayExample": "Reading while repeating unrelated words can interfere.",
+        "analogy": "A manager coordinates different workstations.",
+        "whyItMattersExam": "Link dual-task interference to separate components.",
+        "teachBackPrompt": "Explain working memory.",
+        "expectedIdeas": [
+          {
+            "idea": "central executive",
+            "synonyms": [
+              "attention control"
+            ]
+          },
+          {
+            "idea": "phonological loop",
+            "synonyms": [
+              "verbal store"
+            ]
+          },
+          {
+            "idea": "visuospatial sketchpad",
+            "synonyms": [
+              "visual spatial store"
+            ]
+          }
+        ],
+        "commonGap": "Treating working memory as one store.",
+        "gapRepairExplanation": "Visualising a route and repeating words draw on different components."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Social Influence",
+    "aliases": [
+      "social influence"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "conformity",
+          "asch"
+        ],
+        "hookQuestion": "Why might someone agree with a group despite doubts?",
+        "simpleExplanation": "Normative influence involves seeking acceptance; informational influence involves believing others are correct.",
+        "everydayExample": "A student agrees with a group to avoid standing out.",
+        "analogy": "One pressure is belonging, the other is guidance.",
+        "whyItMattersExam": "Distinguish the two explanations of conformity.",
+        "teachBackPrompt": "Explain normative and informational influence.",
+        "expectedIdeas": [
+          {
+            "idea": "normative",
+            "synonyms": [
+              "acceptance"
+            ]
+          },
+          {
+            "idea": "informational",
+            "synonyms": [
+              "being correct"
+            ]
+          }
+        ],
+        "commonGap": "Assuming all conformity reflects private agreement.",
+        "gapRepairExplanation": "Someone may publicly agree while privately disagreeing."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "obedience",
+          "milgram"
+        ],
+        "hookQuestion": "Why might authority affect decisions?",
+        "simpleExplanation": "Obedience involves following a direct instruction from a perceived authority.",
+        "everydayExample": "A pupil follows a teacher's instruction.",
+        "analogy": "Authority can act like a signal of responsibility.",
+        "whyItMattersExam": "Distinguish obedience from conformity.",
+        "teachBackPrompt": "Define obedience.",
+        "expectedIdeas": [
+          {
+            "idea": "direct instruction",
+            "synonyms": [
+              "order"
+            ]
+          },
+          {
+            "idea": "authority",
+            "synonyms": [
+              "authority figure"
+            ]
+          }
+        ],
+        "commonGap": "Confusing peer pressure with obedience.",
+        "gapRepairExplanation": "Following a friend's fashion choice is not necessarily obedience."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Psychopathology",
+    "aliases": [
+      "psychopathology"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "definitions of abnormality",
+          "statistical infrequency"
+        ],
+        "hookQuestion": "Does being unusual necessarily mean being unwell?",
+        "simpleExplanation": "Statistical infrequency defines abnormality through rarity, but rare traits can be desirable.",
+        "everydayExample": "Exceptional musical ability is uncommon.",
+        "analogy": "A distribution shows frequency, not value.",
+        "whyItMattersExam": "Evaluate rarity as a definition rather than a diagnosis.",
+        "teachBackPrompt": "Explain statistical infrequency.",
+        "expectedIdeas": [
+          {
+            "idea": "rarity",
+            "synonyms": [
+              "uncommon"
+            ]
+          },
+          {
+            "idea": "not necessarily undesirable",
+            "synonyms": [
+              "rare can be desirable"
+            ]
+          }
+        ],
+        "commonGap": "Equating rarity with illness.",
+        "gapRepairExplanation": "Being exceptionally good at mathematics is rare but not inherently a disorder."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "phobias",
+          "two process model"
+        ],
+        "hookQuestion": "Why can avoidance maintain a fear?",
+        "simpleExplanation": "The two-process model proposes acquisition through classical conditioning and maintenance through operant conditioning.",
+        "everydayExample": "Avoiding a feared situation can temporarily reduce anxiety.",
+        "analogy": "Relief can reinforce avoidance like a reward.",
+        "whyItMattersExam": "Distinguish acquisition from maintenance.",
+        "teachBackPrompt": "Explain the two-process model.",
+        "expectedIdeas": [
+          {
+            "idea": "classical conditioning",
+            "synonyms": [
+              "association"
+            ]
+          },
+          {
+            "idea": "operant conditioning",
+            "synonyms": [
+              "negative reinforcement"
+            ]
+          }
+        ],
+        "commonGap": "Confusing negative reinforcement with punishment.",
+        "gapRepairExplanation": "Removing an unpleasant feeling can increase avoidance rather than reduce it."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Approaches",
+    "aliases": [
+      "approaches"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "behaviourist",
+          "behaviourism"
+        ],
+        "hookQuestion": "How can experience shape behaviour?",
+        "simpleExplanation": "Behaviourism emphasises observable learning through classical and operant conditioning.",
+        "everydayExample": "A notification becomes associated with anticipation.",
+        "analogy": "Learning links signals or consequences to responses.",
+        "whyItMattersExam": "Distinguish association from consequences.",
+        "teachBackPrompt": "Explain behaviourist learning.",
+        "expectedIdeas": [
+          {
+            "idea": "classical conditioning",
+            "synonyms": [
+              "association"
+            ]
+          },
+          {
+            "idea": "operant conditioning",
+            "synonyms": [
+              "consequences"
+            ]
+          }
+        ],
+        "commonGap": "Treating all learning as reinforcement.",
+        "gapRepairExplanation": "A sound associated with an event can trigger a response without a reward."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "cognitive approach"
+        ],
+        "hookQuestion": "How can we study thinking we cannot directly observe?",
+        "simpleExplanation": "The cognitive approach infers internal mental processes from observable performance and uses models.",
+        "everydayExample": "A memory task reveals patterns of recall.",
+        "analogy": "A model is a map, not the territory.",
+        "whyItMattersExam": "Explain inference and the use of models.",
+        "teachBackPrompt": "Describe the cognitive approach.",
+        "expectedIdeas": [
+          {
+            "idea": "internal mental processes",
+            "synonyms": [
+              "thinking"
+            ]
+          },
+          {
+            "idea": "inference",
+            "synonyms": [
+              "infer"
+            ]
+          }
+        ],
+        "commonGap": "Assuming mental processes are directly observed.",
+        "gapRepairExplanation": "Reaction time provides evidence from which researchers infer processing."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Biopsychology",
+    "aliases": [
+      "biopsychology"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "neurons",
+          "synaptic transmission"
+        ],
+        "hookQuestion": "How does a message cross a gap between neurons?",
+        "simpleExplanation": "Electrical activity within a neuron can trigger neurotransmitter release across a synapse, affecting the next cell.",
+        "everydayExample": "A signal passes between connected nerve cells.",
+        "analogy": "A relay passes a message between runners.",
+        "whyItMattersExam": "Distinguish electrical transmission within neurons from chemical transmission at synapses.",
+        "teachBackPrompt": "Explain synaptic transmission.",
+        "expectedIdeas": [
+          {
+            "idea": "neurotransmitters",
+            "synonyms": [
+              "chemical messengers"
+            ]
+          },
+          {
+            "idea": "synapse",
+            "synonyms": [
+              "synaptic gap"
+            ]
+          },
+          {
+            "idea": "receptors",
+            "synonyms": [
+              "receptor sites"
+            ]
+          }
+        ],
+        "commonGap": "Assuming the electrical impulse simply jumps the gap.",
+        "gapRepairExplanation": "At a chemical synapse, molecules bind to receptors on the receiving cell."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "localisation",
+          "localization"
+        ],
+        "hookQuestion": "Do all brain areas perform the same function?",
+        "simpleExplanation": "Localisation proposes that particular brain regions contribute to particular functions, while many tasks involve networks.",
+        "everydayExample": "Language and movement involve different specialised regions.",
+        "analogy": "An orchestra has specialised sections that cooperate.",
+        "whyItMattersExam": "Avoid claiming complex functions depend on one region alone.",
+        "teachBackPrompt": "Explain localisation.",
+        "expectedIdeas": [
+          {
+            "idea": "specialised regions",
+            "synonyms": [
+              "specific brain areas"
+            ]
+          },
+          {
+            "idea": "functions",
+            "synonyms": [
+              "roles"
+            ]
+          }
+        ],
+        "commonGap": "Assuming each function is isolated.",
+        "gapRepairExplanation": "Speaking involves multiple cooperating regions, even when some are specialised."
+      }
+    ]
+  },
+  {
+    "subject": "Psychology",
+    "topic": "Issues and Debates",
+    "aliases": [
+      "issues and debates"
+    ],
+    "version": 1,
+    "chunks": [
+      {
+        "number": 1,
+        "headings": [
+          "nature nurture",
+          "nature and nurture"
+        ],
+        "hookQuestion": "Are behaviour and development shaped by biology or experience?",
+        "simpleExplanation": "Nature concerns inherited and biological influences; nurture concerns environmental experience. They can interact.",
+        "everydayExample": "Language development depends on biological capacities and exposure.",
+        "analogy": "Seeds and growing conditions jointly shape a plant.",
+        "whyItMattersExam": "Explain interaction rather than a simple either-or debate.",
+        "teachBackPrompt": "Distinguish nature and nurture.",
+        "expectedIdeas": [
+          {
+            "idea": "biological influences",
+            "synonyms": [
+              "genetic influences"
+            ]
+          },
+          {
+            "idea": "environment",
+            "synonyms": [
+              "experience"
+            ]
+          },
+          {
+            "idea": "interaction",
+            "synonyms": [
+              "interact"
+            ]
+          }
+        ],
+        "commonGap": "Assuming a genetic influence cannot be affected by environment.",
+        "gapRepairExplanation": "Inherited tendencies may be expressed differently in different environments."
+      },
+      {
+        "number": 2,
+        "headings": [
+          "reductionism",
+          "holism"
+        ],
+        "hookQuestion": "Can explaining the parts explain the whole?",
+        "simpleExplanation": "Reductionism explains phenomena through simpler components; holism emphasises the wider system.",
+        "everydayExample": "A friendship can be studied through individual behaviours or its social context.",
+        "analogy": "A melody is more than isolated notes.",
+        "whyItMattersExam": "Compare explanatory precision with loss of context.",
+        "teachBackPrompt": "Explain reductionism and holism.",
+        "expectedIdeas": [
+          {
+            "idea": "simpler components",
+            "synonyms": [
+              "parts"
+            ]
+          },
+          {
+            "idea": "whole system",
+            "synonyms": [
+              "wider context"
+            ]
+          }
+        ],
+        "commonGap": "Assuming reductionism is always wrong.",
+        "gapRepairExplanation": "Studying one component can be useful even if it does not explain the entire phenomenon."
+      }
+    ]
+  }
+]
